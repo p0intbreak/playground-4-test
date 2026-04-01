@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, "Times New Roman", serif;
+  --bg: #f4efe6;
+  --panel: #fffaf1;
+  --border: #c8baa4;
+  --grid: #e8dcc8;
+  --snake: #2f6b3b;
+  --snake-head: #1f4f29;
+  --food: #b44b35;
+  --text: #2b241b;
+  --muted: #6a5e50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.game-shell {
+  width: min(100%, 560px);
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(43, 36, 27, 0.08);
+}
+
+.hud,
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hud {
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle,
+#status,
+.scoreboard span {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status-row {
+  margin-bottom: 16px;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.scoreboard {
+  min-width: 88px;
+  padding: 10px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: #fcf6ec;
+}
+
+.scoreboard strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.5rem;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: #f8f1e5;
+  color: var(--text);
+  font: inherit;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f1e7d8;
+}
+
+.board {
+  display: grid;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  background: var(--grid);
+}
+
+.cell {
+  border: 1px solid rgba(255, 250, 241, 0.6);
+  background: rgba(255, 250, 241, 0.45);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.head {
+  background: var(--snake-head);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.controls {
+  width: min(100%, 260px);
+  margin: 16px auto 0;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.controls button {
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .controls {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hud,
+  .status-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
